@@ -1,14 +1,14 @@
 name: Test on two systems
 on: workflow_dispatch
 
-permissions: 
+permissions:
   contents: read
 
 jobs:
   test:
     strategy:
       matrix:
-        os: [ubuntu-lattest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
